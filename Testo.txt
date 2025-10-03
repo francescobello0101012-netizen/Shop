@@ -1,0 +1,651 @@
+
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Il Tuo Shop - Prodotti Esclusivi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Icone Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        /* Stili Generali e Reset */
+        :root {
+            --bg-dark: #1a1a1a;
+            --text-light: #f0f0f0;
+            --text-muted: #aaaaaa;
+            --primary-color: #007bff; /* Blu per accenti, come nell'immagine */
+            --accent-color-1: #34d058; /* Verde per "Best External" */
+            --accent-color-2: #8a2be2; /* Viola per "Best Executor" */
+            --accent-color-3: #ffc107; /* Giallo per "Lifetime" */
+            --accent-color-4: #dc3545; /* Rosso per "CS2 Internal" / "EFT" */
+            --accent-color-5: #00aaff; /* Blu chiaro per "FiveM Premium" */
+            --card-bg: #222222;
+            --border-color: #333333;
+            --hover-color: #444444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--primary-color);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .main-header {
+            background-color: var(--card-bg); /* Sfondo leggermente più chiaro del body */
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo a {
+            font-size: 2.5em; /* Grande "V" */
+            font-weight: 700;
+            color: var(--text-light); /* Colore del logo, puoi cambiarlo */
+            text-transform: uppercase;
+        }
+
+        .main-nav ul {
+            display: flex;
+            gap: 30px;
+        }
+
+        .main-nav a {
+            font-weight: 500;
+            font-size: 0.95em;
+            color: var(--text-muted);
+        }
+
+        .main-nav a:hover {
+            color: var(--text-light);
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .header-icons .icon-link {
+            position: relative;
+            font-size: 1.2em;
+            color: var(--text-muted);
+        }
+
+        .header-icons .icon-link:hover {
+            color: var(--text-light);
+        }
+
+        .cart-count {
+            background-color: var(--primary-color);
+            color: white;
+            font-size: 0.7em;
+            border-radius: 50%;
+            padding: 2px 6px;
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            line-height: 1;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            text-align: center;
+            padding: 80px 20px 60px;
+            background-color: var(--bg-dark);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero-section h1 {
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            color: var(--text-light);
+        }
+
+        .hero-section p {
+            font-size: 1.2em;
+            color: var(--text-muted);
+        }
+
+        /* Products Section */
+        .products-section {
+            padding: 60px 0;
+        }
+
+        .product-filters {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap; /* Permette ai filtri di andare a capo su schermi piccoli */
+            gap: 20px;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .filter-btn {
+            background-color: var(--card-bg);
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+            padding: 8px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .filter-btn:hover {
+            background-color: var(--hover-color);
+            color: var(--text-light);
+            border-color: var(--primary-color);
+        }
+
+        .filter-btn.active {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            border-color: var(--primary-color);
+        }
+
+        .sort-by {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sort-by span {
+            color: var(--text-muted);
+            font-size: 0.9em;
+        }
+
+        .sort-by select {
+            background-color: var(--card-bg);
+            color: var(--text-light);
+            border: 1px solid var(--border-color);
+            padding: 8px 15px;
+            border-radius: 5px;
+            appearance: none; /* Rimuove lo stile predefinito della select */
+            cursor: pointer;
+            font-size: 0.9em;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Responsive grid */
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .product-label {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8em;
+            font-weight: 600;
+            z-index: 10;
+        }
+
+        /* Colori specifici per le etichette (come nell'immagine di riferimento) */
+        .product-label.best-external { background-color: var(--accent-color-1); }
+        .product-label.best-executor { background-color: var(--accent-color-2); }
+        .product-label.lifetime { background-color: var(--accent-color-3); }
+        .product-label.cs2-internal { background-color: var(--accent-color-4); }
+        .product-label.fivem-executor { background-color: var(--accent-color-4); }
+        .product-label.fivem-spoofer { background-color: var(--accent-color-4); }
+        .product-label.fivem-premium { background-color: var(--accent-color-5); }
+        .product-label.best-eft { background-color: var(--accent-color-4); }
+
+
+        .product-card img {
+            max-width: 100%;
+            height: 180px; /* Altezza fissa per coerenza, adatta se necessario */
+            object-fit: contain; /* Assicura che l'immagine sia contenuta senza distorsioni */
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+
+        .product-title {
+            font-size: 1.4em;
+            margin-bottom: 5px;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .product-title .undisclosed {
+            font-size: 0.7em;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .product-category {
+            color: var(--text-muted);
+            font-size: 0.9em;
+            margin-bottom: 20px;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .product-price {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .add-to-cart-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .add-to-cart-btn:hover {
+            background-color: #0056b3; /* Un blu più scuro */
+        }
+
+
+        /* Footer */
+        .main-footer {
+            background-color: var(--card-bg);
+            color: var(--text-muted);
+            padding: 40px 0 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            flex-wrap: wrap; /* Per la responsività */
+            margin-bottom: 30px;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .footer-section h3 {
+            color: var(--text-light);
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .footer-section p {
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+
+        .footer-section ul {
+            padding: 0;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-section ul a {
+            color: var(--text-muted);
+            font-size: 0.9em;
+        }
+
+        .footer-section ul a:hover {
+            color: var(--text-light);
+        }
+
+        .social-icons a {
+            font-size: 1.5em;
+            margin-right: 15px;
+            color: var(--text-muted);
+        }
+
+        .social-icons a:hover {
+            color: var(--primary-color);
+        }
+
+        .payment-icons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .payment-icons i {
+            font-size: 2em;
+            color: var(--text-muted);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+            text-align: center;
+            font-size: 0.85em;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .main-nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .main-nav li {
+                margin: 5px 10px;
+            }
+            .product-filters {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .filter-buttons {
+                width: 100%;
+                justify-content: center;
+            }
+            .sort-by {
+                justify-content: center;
+                width: 100%;
+            }
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .footer-section {
+                margin-bottom: 20px;
+            }
+            .footer-section ul {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+            .social-icons, .payment-icons {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-section h1 {
+                font-size: 2em;
+            }
+            .hero-section p {
+                font-size: 1em;
+            }
+            .product-grid {
+                grid-template-columns: 1fr; /* Una colonna su schermi molto piccoli */
+            }
+            .add-to-cart-btn {
+                padding: 8px 10px;
+                font-size: 0.85em;
+            }
+            .product-price {
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo">
+                <a href="#">V</a> <!-- Inserisci qui il tuo logo (es. SVG o immagine) -->
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#">Products</a></li>
+                    <li><a href="#">Vouchers</a></li>
+                    <li><a href="#">Payment Methods</a></li>
+                    <li><a href="#">Affiliate program</a></li>
+                    <li><a href="#">Support</a></li>
+                </ul>
+            </nav>
+            <div class="header-icons">
+                <a href="#" class="icon-link"><i class="fas fa-search"></i></a>
+                <a href="#" class="icon-link"><i class="fas fa-user"></i></a>
+                <a href="#" class="icon-link"><i class="fas fa-shopping-cart"></i><span class="cart-count">0</span></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="product-page-content">
+        <section class="hero-section">
+            <div class="container">
+                <h1>Scopri le Nostre Soluzioni Esclusive</h1>
+                <p>Le migliori estensioni per i tuoi giochi preferiti!</p>
+            </div>
+        </section>
+
+        <section class="products-section">
+            <div class="container">
+                <div class="product-filters">
+                    <div class="filter-buttons">
+                        <button class="filter-btn active">All</button>
+                        <button class="filter-btn">Roblox</button>
+                        <button class="filter-btn">CS2</button>
+                        <button class="filter-btn">FiveM</button>
+                        <!-- Aggiungi altri filtri se necessario -->
+                    </div>
+                    <div class="sort-by">
+                        <span>Sort by:</span>
+                        <select>
+                            <option value="popular">Popular</option>
+                            <option value="newest">Newest</option>
+                            <option value="price-asc">Price: Low to High</option>
+                            <option value="price-desc">Price: High to Low</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="product-grid">
+                    <!-- Esempio di Prodotto 1 -->
+                    <div class="product-card">
+                        <div class="product-label best-external">Best External</div>
+                        <img src="https://via.placeholder.com/250x250?text=SEROTONIN" alt="Serotonin Product Image">
+                        <h3 class="product-title">Serotonin</h3>
+                        <p class="product-category">Roblox</p>
+                        <div class="product-footer">
+                            <span class="product-price">$9.49+</span>
+                            <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+                        </div>
+                    </div>
+
+                    <!-- Esempio di Prodotto 2 -->
+                    <div class="product-card">
+                        <div class="product-label best-executor">Best Executor</div>
+                        <img src="https://via.placeholder.com/250x250?text=ZENITH" alt="Zenith Product Image">
+                        <h3 class="product-title">Zenith <span class="undisclosed">(UNDETECTED)</span></h3>
+                        <p class="product-category">Roblox</p>
+                        <div class="product-footer">
+                            <span class="product-price">$6.49+</span>
+                            <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+                        </div>
+                    </div>
+
+                    <!-- Esempio di Prodotto 3 -->
+                    <div class="product-card">
+                        <div class="product-label lifetime">Lifetime Executor</div>
+                        <img src="https://via.placeholder.com/250x250?text=POTASSIUM" alt="Potassium Product Image">
+                        <h3 class="product-title">Potassium <span class="undisclosed">(UD)</span></h3>
+                        <p class="product-category">Roblox</p>
+                        <div class="product-footer">
+                            <span class="product-price">$21.99</span>
+                            <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+                        </div>
+                    </div>
+
+                    <!-- Esempio di Prodotto 4 -->
+                    <div class="product-card">
+                        <div class="product-label cs2-internal">CS2 Internal</div>
+                        <img src="https://via.placeholder.com/250x250?text=MEMESENSE" alt="Memesense CS2 Product Image">
+                        <h3 class="product-title">Memesense CS2</h3>
+                        <p class="product-category">CS2</p>
+                        <div class="product-footer">
+                            <span class="product-price">$3.50+</span>
+                            <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+                        </div>
+                    </div>
+
+                     <!-- Esempio di Prodotto 5 -->
+                     <div class="product-card">
+                        <div class="product-label fivem-executor">FiveM Executor</div>
+                        <img src="https://via.placeholder.com/250x250?text=REDENGINE" alt="RedEngine Executor Product Image">
+                        <h3 class="product-title">RedEngine Executor</h3>
+                        <p class="product-category">FiveM</p>
+                        <div class="product-footer">
+                            <span class="product-price">$7.99+</span>
+                            <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+                        </div>
+                    </div>
+
+                    <!-- Esempio di Prodotto 6 -->
+                    <div class="product-card">
+                        <div class="product-label fivem-spoofer">FiveM Spoofer</div>
+                        <img src="https://via.placeholder.com/250x250?text=REDENGINE" alt="RedEngine Spoofer Product Image">
+                        <h3 class="product-title">RedEngine Spoofer</h3>
+                        <p class="product-category">FiveM</p>
+                        <div class="product-footer">
+                            <span class="product-price">$7.99+</span>
+                            <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+                        </div>
+                    </div>
+
+                    <!-- Esempio di Prodotto 7 -->
+                    <div class="product-card">
+                        <div class="product-label fivem-premium">FiveM Premium Menu</div>
+                        <img src="https://via.placeholder.com/250x250?text=PHAZE" alt="Phaze Menu Product Image">
+                        <h3 class="product-title">Phaze Menu</h3>
+                        <p class="product-category">FiveM</p>
+                        <div class="product-footer">
+                            <span class="product-price">$9.99+</span>
+                            <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+                        </div>
+                    </div>
+
+                    <!-- Esempio di Prodotto 8 -->
+                    <div class="product-card">
+                        <div class="product-label best-eft">Best EFT Full Internal</div>
+                        <img src="https://via.placeholder.com/250x250?text=NEXTCHEAT" alt="NextCheat EFT Pro Product Image">
+                        <h3 class="product-title">NextCheat EFT Pro</h3>
+                        <p class="product-category">EFT</p>
+                        <div class="product-footer">
+                            <span class="product-price">$11.99+</span>
+                            <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+                        </div>
+                    </div>
+                    <!-- Ripeti per altri prodotti -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container footer-content">
+            <div class="footer-section about">
+                <h3>V-Shop</h3>
+                <p>Il tuo punto di riferimento per le migliori soluzioni gaming.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-discord"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-section links">
+                <h3>Link Utili</h3>
+                <ul>
+                    <li><a href="#">Termini di Servizio</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Contatti</a></li>
+                </ul>
+            </div>
+            <div class="footer-section payment-methods">
+                <h3>Metodi di Pagamento</h3>
+                <div class="payment-icons">
+                    <!-- Icone rappresentative dei metodi di pagamento -->
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-paypal"></i>
+                    <i class="fab fa-apple-pay"></i>
+                    <i class="fab fa-google-pay"></i>
+                    <!-- Aggiungi altre icone se necessario -->
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2023 V-Shop. Tutti i diritti riservati.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Qui potresti aggiungere link a script JavaScript se ne avrai in futuro -->
+    <!-- <script src="script.js"></script> -->
+</body>
+</html>
